@@ -28,36 +28,14 @@
   }
   E.POPULAR.forEach(function (b) { byLabel[E.normKey(b.label)] = b.id; addOption(b.label); });
 
-  var searchCache = {};
-  var searchTimer = null;
-  brandInput.addEventListener('input', function () {
-    var q = brandInput.value.trim();
-    if (q.length < 3) return;
-    if (byLabel[E.normKey(q)]) return;
-    clearTimeout(searchTimer);
-    searchTimer = setTimeout(function () { searchBrands(q); }, 600);
+  // Локальний список усіх брендів (slug'и з sitemap CosmeScan) — пошук без запитів до API.
+  (window.BATCHKOD_BRANDS || []).forEach(function (slug) {
+    if (byLabel[E.normKey(slug)] === slug) return;
+    var pretty = slug.replace(/-/g, ' ');
+    if (!byLabel[E.normKey(pretty)]) byLabel[E.normKey(pretty)] = slug;
+    byLabel[E.normKey(slug)] = slug;
+    addOption(pretty);
   });
-
-  function searchBrands(q) {
-    var key = q.toLowerCase();
-    if (searchCache[key] !== undefined) { renderSearchResults(searchCache[key]); return; }
-    fetch(API + '/brands?q=' + encodeURIComponent(q) + '&limit=8')
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        var arr = (d && d.brands) || [];
-        searchCache[key] = arr;
-        renderSearchResults(arr);
-      })
-      .catch(function () {});
-  }
-
-  function renderSearchResults(arr) {
-    arr.forEach(function (b) {
-      byLabel[E.normKey(b.name)] = b.id;
-      byLabel[E.normKey(b.id)] = b.id;
-      addOption(b.name);
-    });
-  }
 
   function resolveBrand(text) {
     var k = E.normKey(text);
