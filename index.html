@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перевірити батч-код косметики та парфумів онлайн — безкоштовно</title>
+<meta name="description" content="Введіть бренд і батч-код з упаковки — дізнайтеся дату виробництва, вік і термін придатності косметики чи парфумів. Понад 2000 брендів, українською, без реєстрації.">
+<link rel="canonical" href="https://jarik2014.github.io/batch-kod/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Перевірити батч-код косметики та парфумів онлайн">
+<meta property="og:description" content="Дата виробництва, вік і термін придатності косметики та парфумів за батч-кодом.">
+<meta property="og:url" content="https://jarik2014.github.io/batch-kod/">
+<meta property="og:locale" content="uk_UA">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232854d6'/%3E%3Ctext x='32' y='45' font-size='36' text-anchor='middle' fill='%23fff' font-family='Arial'%3E%D0%91%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Перевірка батч-коду косметики та парфумів","url":"https://jarik2014.github.io/batch-kod/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"uk","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"UAH"},"description":"Безкоштовна перевірка батч-коду косметики та парфумів: дата виробництва, вік і термін придатності."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Що таке батч-код?","acceptedAnswer":{"@type":"Answer","text":"Батч-код (код партії) — коротке поєднання літер і цифр на упаковці, у якому виробник зашифровує номер партії та дату виробництва."}},{"@type":"Question","name":"Чи підтверджує батч-код оригінальність?","acceptedAnswer":{"@type":"Answer","text":"Ні. Батч-код показує лише орієнтовну дату виробництва. Підробки часто копіюють справжні коди."}},{"@type":"Question","name":"Де шукати батч-код?","acceptedAnswer":{"@type":"Answer","text":"На дні флакона, на коробці під клапаном, на тюбику біля шва або на дні банки. Це не штрихкод."}}]}
+</script>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="index.html">Батч<span>-код</span></a>
+    <nav>
+      <a href="index.html">Перевірити</a>
+      <a href="dovidnyk.html">Довідник</a>
+      <a href="about.html">Про сайт</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Перевірка батч-коду косметики та парфумів</h1>
+  <p class="lead">Виберіть бренд і введіть код з упаковки — дізнаєтеся дату виробництва, вік продукту та термін придатності. Безкоштовно, українською, без реєстрації.</p>
+
+  <form id="check-form" class="card" autocomplete="off">
+    <div class="field">
+      <label for="brand">Бренд</label>
+      <input id="brand" name="brand" list="brand-list" placeholder="Наприклад, Dior або Діор" required>
+      <datalist id="brand-list"></datalist>
+      <p class="hint">Можна українською: «Шанель», «Есті Лаудер», «Ів Сен Лоран».</p>
+    </div>
+    <div class="field">
+      <label for="code">Батч-код з упаковки</label>
+      <input id="code" name="code" placeholder="Наприклад, 4B01" maxlength="12" required>
+      <p class="hint">Той самий код, що надрукований або вибитий на упаковці — не штрихкод.</p>
+    </div>
+    <button type="submit">Перевірити</button>
+  </form>
+
+  <div id="result" aria-live="polite"></div>
+
+  <p class="muted" style="margin:6px 0 0">Приклади:</p>
+  <div class="chips">
+    <button type="button" class="chip" data-brand="Dior" data-code="4B01">Dior · 4B01</button>
+    <button type="button" class="chip" data-brand="Chanel" data-code="8102">Chanel · 8102</button>
+    <button type="button" class="chip" data-brand="Estée Lauder" data-code="C79">Estée Lauder · C79</button>
+    <button type="button" class="chip" data-brand="Gucci" data-code="0275">Gucci · 0275</button>
+  </div>
+
+  <h2>Що таке батч-код</h2>
+  <p>Батч-код (batch code, код партії) — коротке поєднання літер і цифр, яке виробник наносить на упаковку косметики або парфумів. У ньому зашифровано номер партії та, у більшості брендів, дату виробництва. За кодом можна зрозуміти, скільки років продукту і чи не сплив термін придатності.</p>
+  <p><a href="dovidnyk.html">Детальніше: як знайти і прочитати батч-код →</a></p>
+
+  <h2>Часті питання</h2>
+  <div class="faq">
+    <details><summary>Звідки беруться дати?</summary>
+      <p>Декодування виконує відкрите API CosmeScan (cosmescan.com), яке підтримує формати понад 2000 брендів. Дати орієнтовні: виробник може змінити формат коду, а деякі бренди не вказують дату в коді взагалі.</p></details>
+    <details><summary>Чи підтверджує батч-код оригінальність?</summary>
+      <p>Ні. Батч-код показує лише приблизну дату виробництва. Підробки часто копіюють справжні коди, тому код — лише один із багатьох сигналів.</p></details>
+    <details><summary>Де шукати батч-код?</summary>
+      <p>На дні флакона (часто вибитий на склі), на коробці під клапаном, на тюбику біля шва, на дні банки, на наклейці. Це не штрихкод і не номер артикулу.</p></details>
+    <details><summary>Що таке PAO?</summary>
+      <p>PAO (period after opening) — термін придатності після відкриття: значок відкритої баночки з числом (6M, 12M, 24M). Це не те саме, що загальний термін придатності закритого продукту.</p></details>
+    <details><summary>Чому для деяких кодів немає даних?</summary>
+      <p>Не всі бренди кодують дату в батч-коді, а деякі формати поки не розпізнаються. Тоді орієнтуйтеся на дату «EXP» або «Вжити до» на упаковці.</p></details>
+  </div>
+
+  <p class="muted">Дані декодування: <a href="https://cosmescan.com" rel="noopener" target="_blank">CosmeScan</a> (безкоштовне API). Ми не збираємо ваші дані.</p>
+</main>
+
+    <section class="wrap">
+      <h2>Коментарі</h2>
+      <div class="giscus"></div>
+      <script src="https://giscus.app/client.js"
+              data-repo="jarik2014/kalkulyator-stazhu"
+              data-repo-id="R_kgDOWayG8w"
+              data-category="General"
+              data-category-id="DIC_kwDOWayG884DN78e"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="top"
+              data-theme="light"
+              data-lang="uk"
+              crossorigin="anonymous"
+              async>
+      </script>
+    </section>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>«Батч-код» — незалежний безкоштовний довідковий інструмент. Не є офіційним сервісом виробників косметики.</p>
+    <p><a href="index.html">Перевірка коду</a> · <a href="dovidnyk.html">Довідник</a> · <a href="about.html">Про сайт</a></p>
+  </div>
+</footer>
+</body>
+</html>
