@@ -32,6 +32,7 @@ eq(E.formatMonthUa('2024-02-01'), 'лютий 2024');
 eq(E.formatMonthUa('2027-02-01'), 'лютий 2027');
 eq(E.formatMonthUa('2025-12-01'), 'грудень 2025');
 eq(E.formatMonthUa('2025-01-01'), 'січень 2025');
+eq(E.formatMonthUa('2027-02-01', true), 'лютого 2027');
 eq(E.formatMonthUa('bad'), '');
 eq(E.formatMonthUa(null), '');
 
@@ -65,7 +66,7 @@ const sample = {
 const p = E.parseDecode(sample);
 eq(p.brand, 'Christian Dior');
 eq(p.production, 'лютий 2024');
-eq(p.expiry, 'лютий 2027');
+eq(p.expiry, 'лютого 2027');
 eq(p.age, '2 роки 10 місяців');
 eq(p.pao, 24);
 eq(p.shelf, 36);

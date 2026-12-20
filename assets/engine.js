@@ -7,6 +7,8 @@
 
   var MONTHS_UA = ['січень', 'лютий', 'березень', 'квітень', 'травень', 'червень',
     'липень', 'серпень', 'вересень', 'жовтень', 'листопад', 'грудень'];
+  var MONTHS_UA_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня',
+    'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
 
   var POPULAR = [
     { id: 'dior', label: 'Dior' },
@@ -110,12 +112,12 @@
   }
 
   // '2024-02-01' → 'лютий 2024'
-  function formatMonthUa(iso) {
+  function formatMonthUa(iso, genitive) {
     var m = /^(\d{4})-(\d{2})/.exec(String(iso || ''));
     if (!m) return '';
     var mo = parseInt(m[2], 10);
     if (mo < 1 || mo > 12) return '';
-    return MONTHS_UA[mo - 1] + ' ' + m[1];
+    return (genitive ? MONTHS_UA_GEN[mo - 1] : MONTHS_UA[mo - 1]) + ' ' + m[1];
   }
 
   // 34 → '2 роки 10 місяців'
@@ -148,7 +150,7 @@
     return {
       brand: d.brand.name || '',
       production: formatMonthUa(d.productionDate),
-      expiry: formatMonthUa(d.expiryDate),
+      expiry: formatMonthUa(d.expiryDate, true),
       age: ageUa(d.ageMonths),
       pao: d.defaultPaoMonths || 0,
       shelf: d.unopenedShelfLifeMonths || 0,
@@ -161,6 +163,7 @@
 
   return {
     MONTHS_UA: MONTHS_UA,
+    MONTHS_UA_GEN: MONTHS_UA_GEN,
     POPULAR: POPULAR,
     BRAND_ALIASES: BRAND_ALIASES,
     normKey: normKey,
